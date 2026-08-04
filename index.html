@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="FoodieHub AI Champion Edition — ingredient vision, healthy recipe generation, nutrition and food-waste analysis." />
+  <title>FoodieHub AI — Champion Edition</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav>
+    <div class="container nav-inner">
+      <a class="brand" href="#home">
+        <span class="brand-mark">F</span>
+        <span>FoodieHub</span>
+      </a>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#vision">AI Vision</a><a href="#recipes">Recipes</a>
+        <a href="#tracker">Tracker</a><a href="#community">Community</a>
+        <a href="#prototype">Project</a>
+      </div>
+      <div class="nav-actions">
+        <button class="btn btn-soft nav-user" id="navUser" onclick="openLoginToEdit()" style="display:none">👋 <span id="navUserName"></span></button>
+        <button class="btn btn-soft" onclick="openSettings()">AI Settings</button>
+        <a class="btn btn-primary" href="#recipes">Start today</a>
+      </div>
+    </div>
+  </nav>
+
+  <main id="home">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">● Student wellness, redesigned</div>
+          <h1>Better mornings.<br><span class="gradient-text">Brighter minds.</span></h1>
+          <p>FoodieHub helps students build a healthy breakfast habit with quick recipes, daily tracking, rewards and optional AI-powered meal ideas.</p>
+          <div class="hero-buttons">
+            <a class="btn btn-green" href="#recipes">Explore healthy recipes</a>
+            <button class="btn btn-soft" onclick="openSettings()">Connect OpenAI</button>
+          </div>
+          <div class="hero-note">No AI key? No problem. All essential features work without it.</div>
+        </div>
+
+        <div class="phone" aria-label="FoodieHub mobile app preview">
+          <div class="phone-screen">
+            <div class="dynamic-island"></div>
+            <div class="mini-header">
+              <div>
+                <div class="tiny">Good morning</div>
+                <strong>Hi <span id="greetName">there</span>, ready to fuel up?</strong>
+              </div>
+              <div class="avatar">🙂</div>
+            </div>
+            <div class="streak">
+              <span class="tiny" style="color:white">CURRENT STREAK</span>
+              <strong><span id="phoneStreak">5</span> days</strong>
+              <div>One more breakfast to unlock a new badge.</div>
+              <div class="progress"><span></span></div>
+            </div>
+            <div class="phone-card">
+              <div class="tiny">RECOMMENDED FOR YOU TODAY</div>
+              <div class="phone-card-row">
+                <div class="food-icon" id="recoIcon">🍠</div>
+                <div>
+                  <b id="recoTitle">Sweet Potato Energy Bites</b>
+                  <div class="tiny" id="recoSub">10 min · Student friendly</div>
+                </div>
+              </div>
+              <div class="metric-row">
+                <div class="metric"><b id="recoCal">280</b><span class="tiny">kcal</span></div>
+                <div class="metric"><b id="recoProtein">8g</b><span class="tiny">protein</span></div>
+                <div class="metric"><b id="recoCost">RM3</b><span class="tiny">cost</span></div>
+              </div>
+              <button class="btn btn-soft" style="width:100%;margin-top:10px" onclick="showRecipe(recommendedRecipeId)">View today's recipe</button>
+            </div>
+            <div class="phone-card">
+              <div class="tiny">THIS WEEK</div>
+              <h3 style="margin:5px 0 2px">5 of 7 breakfasts</h3>
+              <div class="tiny">You are doing better than last week.</div>
+            </div>
+            <div class="phone-card">
+              <div class="tiny">NEW REWARD</div>
+              <h3 style="margin:5px 0">🌟 Morning Starter</h3>
+              <div class="tiny">Awarded for completing your first healthy breakfast.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="dashboard glass">
+          <div class="stats">
+            <div class="stat"><div class="value" id="breakfastCount">5</div><div class="label">Breakfasts logged</div><div class="trend">↑ Healthy momentum</div></div>
+            <div class="stat"><div class="value">10 min</div><div class="label">Average preparation</div><div class="trend">Made for busy mornings</div></div>
+            <div class="stat"><div class="value">RM3.20</div><div class="label">Average recipe cost</div><div class="trend">Affordable by design</div></div>
+            <div class="stat"><div class="value">100%</div><div class="label">Prototype testers understood</div><div class="trend">Based on project trial</div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">A complete student kit</div><h2>Simple tools.<br>Real behaviour change.</h2></div>
+          <p>Designed around the FoodieHub Student Kit concept: healthy recipes, AI tools, QR learning videos, motivational rewards and evidence-based testing.</p>
+        </div>
+        <div class="grid-3">
+          <article class="feature-card"><span class="number">01</span><div class="feature-icon">🥣</div><h3>Quick breakfast ideas</h3><p>Low-cost recipes with clear steps and ingredients students can easily find.</p></article>
+          <article class="feature-card"><span class="number">02</span><div class="feature-icon">✨</div><h3>Optional AI recipes</h3><p>Enter available ingredients and preferences to generate a practical breakfast suggestion.</p></article>
+          <article class="feature-card"><span class="number">03</span><div class="feature-icon">🏅</div><h3>Rewards that motivate</h3><p>Daily logs, streaks and achievement badges make healthy choices feel rewarding.</p></article>
+        </div>
+      </div>
+    </section>
+
+
+    <section id="vision">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">Champion AI experience</div><h2>See ingredients.<br>Create breakfast.</h2></div><p>Upload one food or refrigerator photo. FoodieHub AI identifies visible ingredients, recommends what to use first, creates a healthy breakfast and estimates nutrition, cost and food-waste risk.</p></div>
+        <div class="vision-grid">
+          <div class="panel">
+            <h3>1. AI Ingredient Vision</h3><div class="panel-sub">Upload JPG, PNG or WEBP. Clear, well-lit photos work best.</div>
+            <input id="foodImageInput" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+            <div class="upload-zone" id="uploadZone" onclick="document.getElementById('foodImageInput').click()">
+              <div id="uploadPrompt"><div class="upload-icon">📷</div><h3 style="margin:0 0 6px">Drop a food photo here</h3><p style="color:var(--muted);margin:0 0 16px">or click to choose an image</p><span class="btn btn-soft">Choose photo</span></div>
+              <img id="foodPreview" alt="Uploaded food preview" style="display:none">
+            </div>
+            <button class="btn btn-soft" style="width:100%;margin-top:10px" onclick="startCamera()">📸 Open live camera</button>
+            <div class="camera-box" id="cameraBox"><video id="cameraVideo" autoplay playsinline muted></video><div class="camera-actions"><button class="btn btn-green" onclick="takeCameraPhoto()">Take Photo</button><button class="btn btn-soft" onclick="stopCamera()">Cancel</button></div></div>
+            <button class="btn btn-primary" style="width:100%;margin-top:14px" onclick="analyzeFoodImage()">Identify ingredients with AI</button>
+            <div class="loading" id="visionLoading"><span class="spinner"></span>AI is examining the image…</div>
+          </div>
+          <div class="panel">
+            <h3>Detected ingredients</h3><div class="panel-sub">You may edit the list before generating a recipe.</div>
+            <textarea id="detectedIngredients" placeholder="Detected ingredients will appear here. You can also type ingredients manually."></textarea>
+            <div class="ingredient-chips" id="ingredientChips"></div>
+            <div class="analysis-box" id="freshnessOutput"><span class="ai-placeholder">Freshness and food-waste analysis will appear here.</span></div>
+            <button class="btn btn-green" style="width:100%;margin-top:14px" onclick="generateChampionAnalysis()">Create complete AI breakfast plan</button>
+          </div>
+        </div>
+        <div class="app-grid" style="margin-top:20px">
+          <div class="panel"><h3>2. AI Healthy Recipe</h3><div class="panel-sub">A practical breakfast generated from the ingredients found in the photo.</div><div class="analysis-box" id="championRecipe"><span class="ai-placeholder">The recipe name, ingredients, steps, time and Malaysian cost estimate will appear here.</span></div></div>
+          <div class="panel"><h3>3. Nutrition & Food Waste</h3><div class="panel-sub">Educational estimates only — not a medical or laboratory assessment.</div><div class="result-columns"><div><div class="score-ring" id="healthScoreRing" style="--score:0"><strong id="healthScore">—</strong></div><div style="text-align:center;color:var(--muted);font-size:13px">Healthy Score</div></div><div class="analysis-box" id="nutritionOutput" style="margin-top:0"><span class="ai-placeholder">Calories, protein, fibre, sugar and explanation will appear here.</span></div></div><div class="analysis-box" id="wasteOutput"><span class="ai-placeholder">Use-first recommendation and estimated waste reduction will appear here.</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recipes">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">FoodieHub</div><h2>Breakfast, made easy.</h2></div>
+          <p>Choose a ready-made recipe or ask the AI chef to create one from ingredients already available at home.</p>
+        </div>
+
+        <div class="app-grid">
+          <div class="panel">
+            <h3>Student favourites</h3>
+            <div class="panel-sub">Tap a recipe to see ingredients and preparation steps.</div>
+            <div class="recipe-list">
+              <div class="recipe" onclick="showRecipe('energy')">
+                <div class="recipe-img">🍠</div><div><h4>Sweet Potato Energy Bites</h4><p>Soft, naturally sweet and easy to prepare.</p></div><span class="tag">10 MIN</span>
+              </div>
+              <div class="recipe" onclick="showRecipe('wrap')">
+                <div class="recipe-img">🌯</div><div><h4>Student Cold Wrap</h4><p>A fresh, balanced breakfast with no cooking required.</p></div><span class="tag">8 MIN</span>
+              </div>
+              <div class="recipe" onclick="showRecipe('oats')">
+                <div class="recipe-img">🥣</div><div><h4>Banana Overnight Oats</h4><p>Prepare at night and grab it before school.</p></div><span class="tag">5 MIN</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3>AI Breakfast Creator</h3>
+            <div class="panel-sub">Works after you add an OpenAI API key in AI Settings.</div>
+            <label for="ingredients">Ingredients you have</label>
+            <textarea id="ingredients" placeholder="Example: bread, egg, banana, milk, oats"></textarea>
+            <div class="form-row">
+              <div><label for="time">Available time</label><select id="time"><option>5 minutes</option><option selected>10 minutes</option><option>15 minutes</option><option>20 minutes</option></select></div>
+              <div><label for="budget">Budget</label><select id="budget"><option>Below RM3</option><option selected>Below RM5</option><option>Below RM8</option></select></div>
+            </div>
+            <label for="preference">Preference</label>
+            <select id="preference"><option>No special preference</option><option>Vegetarian</option><option>Halal-friendly</option><option>High protein</option><option>Low sugar</option></select>
+            <button class="btn btn-green" style="width:100%;margin-top:18px" onclick="generateAIRecipe()">Generate my breakfast</button>
+            <div class="loading" id="aiLoading"><span class="spinner"></span>Creating a student-friendly recipe…</div>
+            <div class="ai-output" id="aiOutput"><span class="ai-placeholder">Your AI-generated recipe will appear here.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tracker">
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">Healthy habit tracker</div><h2>Small wins, every morning.</h2></div>
+          <p>Tap each day after eating breakfast. Progress is saved on this device so students can continue building their streak.</p>
+        </div>
+        <div class="app-grid">
+          <div class="panel">
+            <h3>My breakfast week</h3>
+            <div class="panel-sub">Tap a day to mark it complete.</div>
+            <div class="tracker-days" id="trackerDays"></div>
+            <button class="btn btn-soft" onclick="resetTracker()">Reset week</button>
+            <div class="badge-row">
+              <span class="badge unlocked">🌟 Morning Starter</span>
+              <span class="badge" id="badge3">🔥 3-Day Streak</span>
+              <span class="badge" id="badge7">🏆 Perfect Week</span>
+              <span class="badge" id="badgeMonthly">🗓️ Monthly Member</span>
+              <span class="badge" id="badgeChampion">🏆 Championship Recipe</span>
+            </div>
+          </div>
+          <div class="panel">
+            <h3>FoodieHub leaderboard</h3>
+            <div class="panel-sub">A friendly example leaderboard for classroom motivation.</div>
+            <div class="leaderboard">
+              <div class="leader-row"><span class="rank">1</span><span>Aina</span><span class="points">680 pts</span></div>
+              <div class="leader-row"><span class="rank">2</span><span>Jayden</span><span class="points">640 pts</span></div>
+              <div class="leader-row"><span class="rank">3</span><span>Mei Xin</span><span class="points">590 pts</span></div>
+              <div class="leader-row"><span class="rank">4</span><span>You</span><span class="points" id="userPoints">500 pts</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="app-grid" style="margin-top:20px">
+          <div class="panel">
+            <h3>Recommended for you</h3>
+            <div class="panel-sub">A different student-friendly breakfast is suggested each day.</div>
+            <div class="recipe" onclick="showRecipe(recommendedRecipeId)" style="cursor:pointer">
+              <div class="recipe-img" id="trackerRecoIcon">🍠</div><div><h4 id="trackerRecoTitle">Sweet Potato Energy Bites</h4><p id="trackerRecoSub">Soft, naturally sweet and easy to prepare.</p></div><span class="tag" id="trackerRecoTag">10 MIN</span>
+            </div>
+          </div>
+          <div class="panel" id="calorieCalculatorPanel">
+            <h3>Calorie calculator</h3>
+            <div class="panel-sub">Add each food you ate to estimate today's total calories.</div>
+            <div class="form-row">
+              <div><label for="calorieFood">Food</label><input id="calorieFood" placeholder="Example: banana, egg, rice"></div>
+              <div><label for="calorieServings">Servings</label><input id="calorieServings" type="number" min="0.5" step="0.5" value="1"></div>
+            </div>
+            <button class="btn btn-green" style="width:100%;margin-top:10px" onclick="addCalorieItem()">Add food</button>
+            <button class="btn btn-soft" style="width:100%;margin-top:8px" onclick="estimateCaloriesFromScan()">🤖 Estimate from my AI photo scan</button>
+            <div class="panel-sub" style="margin-top:6px">Uses the ingredients from AI Ingredient Vision above, if an OpenAI key is set. Otherwise add foods manually.</div>
+            <div class="calorie-list" id="calorieList"></div>
+            <div class="calorie-total" id="calorieTotal">Total: 0 kcal</div>
+            <button class="btn btn-soft" style="width:100%;margin-top:10px" onclick="clearCalorieLog()">Clear list</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="community">
+      <div class="container">
+        <div class="section-head"><div><div class="kicker">🏛️ Community Hall</div><h2>Recipes, achievements<br>and celebrations.</h2></div><p>Share recipes, rate each other's cooking with stars, and celebrate badge unlocks together. Everything here saves in this browser using localStorage.</p></div>
+        <div class="quick-nav" id="quickNav">
+          <button class="quick-nav-item active" onclick="scrollToPanel('communityGrid')">🏘️ Community</button>
+          <button class="quick-nav-item" onclick="openCommunityForm()">➕ Add</button>
+          <button class="quick-nav-item" onclick="scrollToPanel('topRecipesList')">🔥 Popular</button>
+          <button class="quick-nav-item" onclick="location.hash='vision'">✨ AI</button>
+          <button class="quick-nav-item" onclick="scrollToPanel('calorieCalculatorPanel')">🧮 Calc</button>
+          <button class="quick-nav-item" onclick="location.hash='prototype'">🎯 Mission</button>
+          <button class="quick-nav-item" onclick="openMyProfile()">👤 My</button>
+        </div>
+        <div class="community-toolbar"><div><b id="communityCount">0 shared recipes</b><div class="tiny">Posts remain after refresh on this device.</div><div class="tiny mod-badge" id="modBadge" style="display:none">🛡️ AI has blocked <span id="modBlockedCount">0</span> unkind comment(s)</div></div><button class="btn btn-green" onclick="openCommunityForm()">＋ Share a recipe</button></div>
+        <div class="panel" style="margin-bottom:20px">
+          <h3>🏆 Top 10 liked recipes</h3>
+          <div class="panel-sub">Ranked by likes across the local community. Reaching #1 unlocks the Championship Recipe badge.</div>
+          <div class="top-recipes" id="topRecipesList"></div>
+        </div>
+        <div class="community-grid" id="communityGrid"></div>
+      </div>
+    </section>
+
+    <section id="prototype">
+
+      <div class="container">
+        <div class="section-head">
+          <div><div class="kicker">STEM PBL journey</div><h2>From problem to prototype.</h2></div>
+          <p>The project follows an iterative design process that demonstrates problem definition, prototyping, testing, improvement and student ownership.</p>
+        </div>
+        <div class="prototype-flow">
+          <div class="flow-step"><b>STEP 01</b><h4>Empathise</h4><p>Observe students feeling tired and unfocused after skipping breakfast.</p></div>
+          <div class="flow-step"><b>STEP 02</b><h4>Define</h4><p>Identify time, nutrition knowledge and fast-food preference as key barriers.</p></div>
+          <div class="flow-step"><b>STEP 03</b><h4>Prototype</h4><p>Build the brochure, recipe videos, FoodieHub website and reward system.</p></div>
+          <div class="flow-step"><b>STEP 04</b><h4>Test & improve</h4><p>Collect feedback, add AI recipes and refine the interactive experience.</p></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div><b style="color:var(--text)">FoodieHub Student Kit</b><br>Build a healthy life. Share awareness together.</div>
+      <div>STEM PBL Project · SMK Lutong, Miri · 2026 · <span id="buildTag" style="opacity:.6"></span></div>
+    </div>
+  </footer>
+
+  <div class="modal" id="profileModal">
+    <div class="modal-card">
+      <div class="modal-top"><div><div class="kicker">My profile</div><h2 style="margin:0;letter-spacing:-.04em" id="profileName">Student</h2></div><button class="close" onclick="closeMyProfile()">×</button></div>
+      <div class="panel-sub">Your badges, streak and shared recipes on this device.</div>
+      <div class="badge-row" id="profileBadges"></div>
+      <div class="profile-stats" id="profileStats"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="loginModal">
+    <div class="modal-card">
+      <div class="modal-top"><div><div class="kicker">Welcome</div><h2 style="margin:0;letter-spacing:-.04em">Login to FoodieHub</h2></div><button class="close" id="loginClose" onclick="closeLoginModal()" style="display:none">×</button></div>
+      <p style="color:var(--muted)">Enter your name to personalise your streak, badges and community posts. This stays only in this browser — there is no server or account.</p>
+      <label for="loginName">Your name</label>
+      <input id="loginName" maxlength="40" placeholder="Example: Adelyn" onkeydown="if(event.key==='Enter')submitLogin()">
+      <div class="privacy-note">Use your name for 30 days in a row on this device to unlock the 🗓️ Monthly Member badge.</div>
+      <button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="submitLogin()">Start today</button>
+    </div>
+  </div>
+
+  <div class="modal" id="settingsModal">
+    <div class="modal-card">
+      <div class="modal-top"><div><div class="kicker">AI settings</div><h2 style="margin:0;letter-spacing:-.04em">Connect OpenAI</h2></div><button class="close" onclick="closeSettings()">×</button></div>
+      <p style="color:var(--muted)">The key is used only in your browser for direct API requests. For a public production website, use a secure backend instead of exposing an API key in front-end code.</p>
+      <label for="apiKey">OpenAI API Key</label>
+      <div class="key-row"><input id="apiKey" type="password" placeholder="sk-..." autocomplete="off"><button class="btn btn-soft icon-btn" onclick="toggleKey()">👁</button></div>
+      <label for="modelName">Model</label>
+      <input id="modelName" value="gpt-4.1-mini">
+      <label style="display:flex;align-items:center;gap:9px;font-weight:600"><input type="checkbox" id="rememberKey" style="width:auto"> Remember key on this device</label>
+      <div class="privacy-note">For competitions and demonstrations, enter the key only when testing and remove it before sharing the file.</div>
+      <button class="btn btn-primary" style="width:100%;margin-top:18px" onclick="saveSettings()">Save AI settings</button>
+    </div>
+  </div>
+
+  <div class="modal" id="recipeModal">
+    <div class="modal-card">
+      <div class="modal-top"><div><div class="kicker">Recipe details</div><h2 id="recipeTitle" style="margin:0;letter-spacing:-.04em"></h2></div><button class="close" onclick="closeRecipe()">×</button></div>
+      <p id="recipeMeta" style="color:var(--muted)"></p>
+      <h3>Ingredients</h3><ul id="recipeIngredients" class="ingredient-list"></ul>
+      <h3>Steps</h3><ol id="recipeSteps" class="ingredient-list"></ol>
+      <button class="btn btn-green" style="width:100%;margin-top:14px" onclick="logFromRecipe()">I made this breakfast</button>
+    </div>
+  </div>
+
+  <div class="modal" id="communityModal">
+    <div class="modal-card">
+      <div class="modal-top"><div><div class="kicker">Community upload</div><h2 style="margin:0;letter-spacing:-.04em">Share your recipe</h2></div><button class="close" onclick="closeCommunityForm()">×</button></div>
+      <label for="communityName">Your name</label><input id="communityName" maxlength="40" placeholder="Example: Aina">
+      <label for="communityTitle">Recipe name</label><input id="communityTitle" maxlength="80" placeholder="Example: Rainbow Egg Toast">
+      <label for="communityDescription">Short description</label><textarea id="communityDescription" maxlength="300" placeholder="Tell everyone what makes this recipe special."></textarea>
+      <div class="form-row">
+        <div><label for="communityCalories">Calories (optional)</label><input id="communityCalories" type="number" min="0" placeholder="Example: 300"></div>
+        <div><label for="communityPrice">Price range (optional)</label><input id="communityPrice" maxlength="20" placeholder="Example: RM5-8"></div>
+      </div>
+      <label for="communityImage">Recipe photo</label><input id="communityImage" type="file" accept="image/png,image/jpeg,image/webp">
+      <img id="communityImagePreview" class="image-preview" alt="Recipe preview">
+      <div class="privacy-note">For this no-backend demo, the photo and post are stored only in this browser.</div>
+      <button class="btn btn-green" style="width:100%;margin-top:18px" onclick="addCommunityRecipe()">Publish recipe</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
